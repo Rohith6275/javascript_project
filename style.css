@@ -1,0 +1,165 @@
+
+/* General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    padding: 30px;
+    color: #333;
+}
+
+/* Main Container */
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* Heading */
+h1 {
+    text-align: center;
+    color: #1e3a5f;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+h3 {
+    color: #2563eb;
+    margin: 20px 0 10px;
+}
+
+/* Details Section */
+.details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+/* Input Fields */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2563eb;
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background: #1e3a5f;
+    color: white;
+    padding: 12px;
+}
+
+td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+td input {
+    margin: 0;
+}
+
+/* Buttons */
+button {
+    background: #2563eb;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+/* Delete Button */
+.delete {
+    background: #dc2626;
+}
+
+.delete:hover {
+    background: #b91c1c;
+}
+
+/* Total Section */
+.total {
+    text-align: right;
+    margin-top: 25px;
+    line-height: 1.8;
+    font-size: 18px;
+}
+
+.total h2 {
+    color: #2563eb;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #777;
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    .details {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        min-width: 550px;
+    }
+}
+
+/* Print Styling */
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .container {
+        box-shadow: none;
+        width: 100%;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}

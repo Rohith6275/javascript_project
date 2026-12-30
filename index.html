@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice Generator</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #0002;
+}
+
+h1 {
+    text-align: center;
+    color: #253858;
+}
+
+h3 {
+    color: #253858;
+}
+
+input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin: 5px 0;
+    width: 100%;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background: #253858;
+    color: white;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    margin-top: 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.delete {
+    background: #dc2626;
+}
+
+.total {
+    text-align: right;
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #777;
+}
+
+@media(max-width:600px) {
+    .details {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 15px;
+        overflow-x: auto;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .container {
+        box-shadow: none;
+    }
+
+    .no-print {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>INVOICE GENERATOR</h1>
+
+<div class="details">
+
+<div>
+<h3>Company Details</h3>
+<input type="text" id="company"
+placeholder="Company Name">
+<input type="text" id="address"
+placeholder="Company Address">
+</div>
+
+<div>
+<h3>Customer Details</h3>
+<input type="text" id="customer"
+placeholder="Customer Name">
+<input type="text" id="date"
+type="date">
+</div>
+
+</div>
+
+<h3>Product Details</h3>
+
+<table id="invoiceTable">
+<thead>
+<tr>
+<th>Product</th>
+<th>Quantity</th>
+<th>Price (₹)</th>
+<th>Amount (₹)</th>
+<th class="no-print">Action</th>
+</tr>
+</thead>
+
+<tbody id="items"></tbody>
+</table>
+
+<button class="no-print" onclick="addItem()">
++ Add Product
+</button>
+
+<div class="total">
+Subtotal: ₹<span id="subtotal">0.00</span>
+<br><br>
+GST (18%): ₹<span id="gst">0.00</span>
+<br><br>
+Grand Total: ₹<span id="grandtotal">0.00</span>
+</div>
+
+<button class="no-print" onclick="calculate()">
+Calculate Total
+</button>
+
+<button class="no-print" onclick="window.print()">
+Print / Download PDF
+</button>
+
+<div class="footer">
+<p>Thank You For Your Business!</p>
+</div>
+
+</div>
+
+<script>
+
+function addItem() {
+
+    let tbody = document.getElementById("items");
+
+    let row = document.createElement("tr");
+
+    row.innerHTML = `
+    <td><input type="text" placeholder="Product Name"></td>
+
+    <td><input type="number" min="0"
+    value="1" oninput="calculate()"></td>
+
+    <td><input type="number" min="0"
+    value="0" oninput="calculate()"></td>
+
+    <td class="amount">0.00</td>
+
+    <td class="no-print">
+    <button class="delete"
+    onclick="this.closest('tr').remove(); calculate();">
+    Delete
+    </button>
+    </td>
+    `;
+
+    tbody.appendChild(row);
+    calculate();
+}
+
+function calculate() {
+
+    let rows = document.querySelectorAll("#items tr");
+
+    let subtotal = 0;
+
+    rows.forEach(row => {
+
+        let inputs = row.querySelectorAll("input");
+
+        let quantity = Number(inputs[1].value) || 0;
+        let price = Number(inputs[2].value) || 0;
+
+        let amount = quantity * price;
+
+        row.querySelector(".amount").innerText =
+        amount.toFixed(2);
+
+        subtotal += amount;
+
+    });
+
+    let gst = subtotal * 0.18;
+
+    let grandtotal = subtotal + gst;
+
+    document.getElementById("subtotal").innerText =
+    subtotal.toFixed(2);
+
+    document.getElementById("gst").innerText =
+    gst.toFixed(2);
+
+    document.getElementById("grandtotal").innerText =
+    grandtotal.toFixed(2);
+
+}
+
+addItem();
+
+document.getElementById("date").value =
+new Date().toISOString().split("T")[0];
+
+</script>
+
+</body>
+</html>
